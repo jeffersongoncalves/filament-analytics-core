@@ -17,7 +17,6 @@ use Filament\Widgets\WidgetsServiceProvider;
 use JeffersonGoncalves\FilamentAnalyticsCore\Tests\Fixtures\TestPanelProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 class TestCase extends Orchestra
 {
@@ -26,11 +25,10 @@ class TestCase extends Orchestra
 
     protected function getPackageProviders($app): array
     {
-        // Only what is installed: Schemas exists on Filament 4+, @capture on 3, and a plugin may depend on
+        // Only what is installed: Schemas exists on Filament 4+, and a plugin may depend on
         // filament/actions or filament/forms alone.
         return array_values(array_filter([
             SchemasServiceProvider::class,
-            BladeCaptureDirectiveServiceProvider::class,
             ActionsServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
             BladeIconsServiceProvider::class,
